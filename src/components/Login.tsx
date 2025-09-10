@@ -15,7 +15,6 @@ const Login: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    e.stopPropagation();
         
     if (!email || !password) {
       setError('Please fill in all fields');
