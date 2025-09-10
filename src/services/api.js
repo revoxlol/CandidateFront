@@ -17,6 +17,8 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+
+
 // Handle auth errors
 api.interceptors.response.use(
   (response) => response,
@@ -24,11 +26,13 @@ api.interceptors.response.use(
     if (error.response?.status === 401) {
       localStorage.removeItem('token');
       localStorage.removeItem('user');
-      window.location.href = '/login';
+      //window.location.href = '/login';
     }
     return Promise.reject(error);
   }
 );
+
+
 
 // Auth API calls
 export const authAPI = {
@@ -71,5 +75,7 @@ export const candidateAPI = {
     await api.delete(`/candidates/${id}`);
   }
 };
+
+
 
 export default api;

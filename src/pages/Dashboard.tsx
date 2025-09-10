@@ -31,7 +31,7 @@ const Dashboard: React.FC = () => {
   const handleStatusFilterChange = (value: any) => {
     console.log('Received status filter:', value, typeof value);
     
-    // If it's an object, extract the value property, otherwise use as-is
+    // If it's an object, extract the value property, otherwise use as is
     const actualValue = typeof value === 'object' && value !== null ? value.value : value;
     console.log('Setting status to:', actualValue);
     
@@ -57,7 +57,7 @@ const Dashboard: React.FC = () => {
     setLoading(true);
     setError('');
 
-    const filters: any = {}; // Add type annotation here
+    const filters: any = {}; 
     if (search && search.trim() !== '') {
       filters.search = search;
     }
@@ -77,14 +77,14 @@ const Dashboard: React.FC = () => {
     const response = await candidateAPI.getAll(filters);
     setCandidates(response.data);
     setPagination(response.pagination);
-  } catch (error: any) { // Add type here
+  } catch (error: any) { 
     console.error('Fetch error:', error);
     setError(error.response?.data?.message || 'Failed to fetch candidates');
   } finally {
     setLoading(false);
   }
 }, [search, statusFilter, pagination.page, pagination.limit]);
-  // Load candidates on mount
+  
   useEffect(() => {
     fetchCandidates();
   }, [fetchCandidates]);
