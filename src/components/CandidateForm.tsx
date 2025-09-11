@@ -112,7 +112,9 @@ const CandidateForm: React.FC<CandidateFormProps> = ({
       className="p-fluid"
     >
       <form onSubmit={handleSubmit} className="flex flex-column gap-4">
-        {error && (
+        
+        {
+        error && (
           <Message severity="error" text={error} className="w-full" />
         )}
 
